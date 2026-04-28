@@ -1,0 +1,272 @@
+import type { Task, Habit, CalendarEvent, Note, Routine, Goal } from '@/types';
+
+const today = new Date();
+const fmt = (d: Date) => d.toISOString().split('T')[0];
+const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86400000);
+
+export const MOCK_TASKS: Task[] = [
+  {
+    id: 't1',
+    title: 'Preparar presentación del proyecto',
+    description: 'Slides para la reunión del miércoles',
+    priority: 'high',
+    status: 'in_progress',
+    dueDate: fmt(addDays(today, 1)),
+    subtasks: [
+      { id: 'st1', title: 'Definir estructura', completed: true },
+      { id: 'st2', title: 'Crear slides', completed: false },
+      { id: 'st3', title: 'Ensayar presentación', completed: false },
+    ],
+    createdAt: fmt(addDays(today, -2)),
+    tags: ['trabajo'],
+  },
+  {
+    id: 't2',
+    title: 'Llamar al médico',
+    priority: 'medium',
+    status: 'pending',
+    dueDate: fmt(today),
+    subtasks: [],
+    createdAt: fmt(addDays(today, -1)),
+    tags: ['salud'],
+  },
+  {
+    id: 't3',
+    title: 'Revisar finanzas del mes',
+    priority: 'medium',
+    status: 'pending',
+    dueDate: fmt(addDays(today, 3)),
+    subtasks: [
+      { id: 'st4', title: 'Revisar gastos', completed: false },
+      { id: 'st5', title: 'Actualizar presupuesto', completed: false },
+    ],
+    createdAt: fmt(addDays(today, -3)),
+    tags: ['finanzas'],
+  },
+  {
+    id: 't4',
+    title: 'Leer 20 páginas',
+    priority: 'low',
+    status: 'pending',
+    dueDate: fmt(today),
+    subtasks: [],
+    createdAt: fmt(today),
+    tags: ['personal'],
+  },
+  {
+    id: 't5',
+    title: 'Responder emails pendientes',
+    priority: 'high',
+    status: 'pending',
+    dueDate: fmt(today),
+    subtasks: [],
+    createdAt: fmt(addDays(today, -1)),
+    tags: ['trabajo'],
+  },
+];
+
+export const MOCK_HABITS: Habit[] = [
+  {
+    id: 'h1',
+    title: 'Meditar',
+    icon: '🧘',
+    color: '#8B5CF6',
+    frequency: 'daily',
+    streak: 5,
+    longestStreak: 12,
+    completedDates: [
+      fmt(addDays(today, -4)),
+      fmt(addDays(today, -3)),
+      fmt(addDays(today, -2)),
+      fmt(addDays(today, -1)),
+      fmt(today),
+    ],
+    createdAt: fmt(addDays(today, -30)),
+    reminderTime: '07:00',
+  },
+  {
+    id: 'h2',
+    title: 'Ejercicio',
+    icon: '💪',
+    color: '#F43F5E',
+    frequency: 'daily',
+    streak: 3,
+    longestStreak: 21,
+    completedDates: [
+      fmt(addDays(today, -2)),
+      fmt(addDays(today, -1)),
+    ],
+    createdAt: fmt(addDays(today, -60)),
+    reminderTime: '06:30',
+  },
+  {
+    id: 'h3',
+    title: 'Leer',
+    icon: '📚',
+    color: '#0EA5E9',
+    frequency: 'daily',
+    streak: 7,
+    longestStreak: 15,
+    completedDates: [
+      fmt(addDays(today, -6)),
+      fmt(addDays(today, -5)),
+      fmt(addDays(today, -4)),
+      fmt(addDays(today, -3)),
+      fmt(addDays(today, -2)),
+      fmt(addDays(today, -1)),
+    ],
+    createdAt: fmt(addDays(today, -45)),
+    reminderTime: '21:00',
+  },
+  {
+    id: 'h4',
+    title: 'Agua (8 vasos)',
+    icon: '💧',
+    color: '#10B981',
+    frequency: 'daily',
+    streak: 2,
+    longestStreak: 8,
+    completedDates: [
+      fmt(addDays(today, -1)),
+    ],
+    createdAt: fmt(addDays(today, -15)),
+  },
+  {
+    id: 'h5',
+    title: 'Sin redes sociales por la mañana',
+    icon: '📵',
+    color: '#F59E0B',
+    frequency: 'weekdays',
+    streak: 0,
+    longestStreak: 5,
+    completedDates: [],
+    createdAt: fmt(addDays(today, -10)),
+  },
+];
+
+export const MOCK_EVENTS: CalendarEvent[] = [
+  {
+    id: 'e1',
+    title: 'Reunión de equipo',
+    description: 'Sprint planning semanal',
+    startDate: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 10, 0).toISOString(),
+    endDate: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 11, 0).toISOString(),
+    color: '#8B5CF6',
+    location: 'Sala 3 / Zoom',
+  },
+  {
+    id: 'e2',
+    title: 'Almuerzo con Ana',
+    startDate: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 13, 30).toISOString(),
+    endDate: new Date(today.getFullYear(), today.getMonth(), today.getDate(), 14, 30).toISOString(),
+    color: '#F43F5E',
+    location: 'Restaurante La Paloma',
+  },
+  {
+    id: 'e3',
+    title: 'Revisión de proyecto',
+    startDate: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1, 9, 0).toISOString(),
+    endDate: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1, 10, 30).toISOString(),
+    color: '#0EA5E9',
+  },
+  {
+    id: 'e4',
+    title: 'Cita médica',
+    startDate: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2, 11, 0).toISOString(),
+    endDate: new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2, 12, 0).toISOString(),
+    color: '#10B981',
+    location: 'Clínica Central',
+  },
+];
+
+export const MOCK_NOTES: Note[] = [
+  {
+    id: 'n1',
+    title: 'Ideas para el proyecto nuevo',
+    content: 'Pensar en un sistema de notificaciones más personalizado. Usar ML local para detectar patrones de comportamiento...',
+    createdAt: fmt(addDays(today, -2)),
+    updatedAt: fmt(addDays(today, -1)),
+    tags: ['trabajo', 'ideas'],
+  },
+  {
+    id: 'n2',
+    title: 'Lista de libros pendientes',
+    content: 'El poder del ahora - Eckhart Tolle\nAtomic Habits - James Clear\nDeeep Work - Cal Newport',
+    createdAt: fmt(addDays(today, -5)),
+    updatedAt: fmt(addDays(today, -5)),
+    tags: ['personal', 'lecturas'],
+  },
+  {
+    id: 'n3',
+    title: 'Reflexión del lunes',
+    content: 'Esta semana fue intensa. Necesito mejorar la gestión del tiempo y ser más selectivo con los compromisos.',
+    createdAt: fmt(addDays(today, -3)),
+    updatedAt: fmt(addDays(today, -3)),
+    tags: ['reflexión'],
+  },
+];
+
+export const MOCK_ROUTINES: Routine[] = [
+  {
+    id: 'r1',
+    title: 'Rutina de mañana',
+    type: 'morning',
+    isActive: true,
+    items: [
+      { id: 'ri1', title: 'No revisar el teléfono', completed: false, order: 1 },
+      { id: 'ri2', title: 'Beber un vaso de agua', completed: false, order: 2 },
+      { id: 'ri3', title: 'Meditar 10 minutos', completed: false, order: 3 },
+      { id: 'ri4', title: 'Revisar tareas del día', completed: false, order: 4 },
+      { id: 'ri5', title: 'Desayuno sin distracciones', completed: false, order: 5 },
+    ],
+    lastCompletedDate: fmt(addDays(today, -1)),
+  },
+  {
+    id: 'r2',
+    title: 'Rutina de noche',
+    type: 'evening',
+    isActive: true,
+    items: [
+      { id: 'ri6', title: 'Revisar lo logrado hoy', completed: false, order: 1 },
+      { id: 'ri7', title: 'Preparar lista del mañana', completed: false, order: 2 },
+      { id: 'ri8', title: 'Sin pantallas 30 min antes', completed: false, order: 3 },
+      { id: 'ri9', title: 'Leer 20 minutos', completed: false, order: 4 },
+      { id: 'ri10', title: 'Respiración profunda', completed: false, order: 5 },
+    ],
+  },
+];
+
+export const MOCK_GOALS: Goal[] = [
+  {
+    id: 'g1',
+    title: 'Lanzar mi proyecto personal',
+    description: 'Desarrollar y publicar la app VYVA en las tiendas',
+    status: 'active',
+    progress: 35,
+    targetDate: fmt(addDays(today, 90)),
+    createdAt: fmt(addDays(today, -30)),
+    linkedTaskIds: ['t1'],
+    color: '#8B5CF6',
+  },
+  {
+    id: 'g2',
+    title: 'Mejorar mi salud física',
+    description: 'Ejercicio diario y alimentación consciente',
+    status: 'active',
+    progress: 60,
+    targetDate: fmt(addDays(today, 60)),
+    createdAt: fmt(addDays(today, -20)),
+    linkedTaskIds: [],
+    color: '#F43F5E',
+  },
+  {
+    id: 'g3',
+    title: 'Leer 12 libros este año',
+    description: 'Un libro por mes, variando géneros',
+    status: 'active',
+    progress: 25,
+    createdAt: fmt(addDays(today, -60)),
+    linkedTaskIds: ['t4'],
+    color: '#0EA5E9',
+  },
+];
